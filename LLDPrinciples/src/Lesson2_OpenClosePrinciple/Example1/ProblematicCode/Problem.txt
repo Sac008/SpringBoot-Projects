@@ -1,0 +1,17 @@
+The Problem with these two classes is that NotificationSender and NotificationType are tightly
+bounded to each other. How?
+
+Well, if I want to add new functionality in NotificationType e.g- A new Notification type like telegram
+then there won't be any problem with NotificationType as it will still follow "SRP" but NotificationSender
+needs to be changed it must be modified, so every time a new type is added in NotificationType,
+So, We are not able to extend/add new functionality without modifying the NotificationSender class.
+
+Why should NotificationSender know which new NotificationType is getting added it should just sendNotification
+RIGHT!!!
+Here Open/Close principle is getting violated.
+
+Open/Close principle:
+===================== A class should be open for extension but closed for modification.
+
+How can we improve the code??
+See "BetterCode" package.

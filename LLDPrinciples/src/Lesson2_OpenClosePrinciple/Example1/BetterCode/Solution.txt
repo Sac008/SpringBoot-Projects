@@ -1,0 +1,20 @@
+Here we solved the problem of "ProblematicCode".
+How??
+
+Here we are creating an interface "Notification" which just contains send() method.
+and creating multiple concrete classes that implements this interface such as
+1. class EmailNotification
+2. class NotificationSender
+3. class SmsNotification
+and others if available.
+
+Here Each class is following SRP as each class's work is to send notification that it represents.
+Now create class "NotificationSender" and in its sendNotification() method we have taken a list of
+Notification, which contains objects of notification like EmailNotification,SmsNotification etc.
+
+As Parent can contain any of its child object so each element of this list is child object of Notification
+and then further what happens you can understand.
+Now even if we add a new Notification type "NotificationSender" class won't have any effect, as we are just
+creating a new concrete class for new Notification type.
+
+This is an efficient Solution. Here Open/Close principle is getting followed.

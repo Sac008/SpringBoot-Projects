@@ -1,0 +1,24 @@
+The problem is that -
+Different payment networks are not always expected to have same behaviours.
+Behaviours-
+swipeAndPay() is a behaviour.
+tapAndPay() is a behaviour and others too.
+
+So not all Credit cards might have same behaviour e.g:- Only Rupay card has the functionality
+to make upiPayment() but not other cards so if i add another behaviour in abstract CreditCard class
+upiPayment() this should only work for RupayCard right not for others.
+But here with abstract classes we are forced to provide implementation for other cards too which is
+unnecessary.
+Even if we implement this method for other classes what do we even put in them when they do not provide
+support for upi payment. Either we can return none or throw an exception saying NoSuchMethodException.
+But we are forced to this, ideally this method should not even exist.
+And in main function we have to explicitly put a check like "if(card instanceOf RupayCard) card.upiPayment()"
+which makes my service/main module know about different cards which make the module lose abstraction.
+And this is violation of Liskov Substitution Principle.
+
+LSP says that subclasses should be substitutable for their base classes without altering the correctness of
+the program, means we must not do any specific kind of handling for a particular sub-class.
+But here for RupayCard we are doing special kind of handing.
+
+Object of a child class should be as it is substitutable in variable of parent class.
+No change should be required in the codebase to accomodate a specific child class like we did in Main class.

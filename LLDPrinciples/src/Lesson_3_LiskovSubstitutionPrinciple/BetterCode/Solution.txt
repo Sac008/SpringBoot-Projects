@@ -1,0 +1,13 @@
+Here what we did is that for upipayment() and internationPayment() behaviors we made seperate interface
+and put upiPayment() method in "UpiCompatibleCreditCard" interface and internationalPayment() method in
+"InternationalCompatibleCreditCard" interface. Now make you Rupay card implement "UpiCompatibleCreditCard"
+interface, and make VISA and MASTER card implement "InternationalCompatibleCreditCard".
+
+Now in Main module/class we can have list of only cards that are upi compatible e.g:-
+List<UpiCompatibleCreditCard> cards = new ArrayList<>();
+Same for internationalPayment();
+
+Now it follows LSP.
+So now even if we add new functionality, there won't be any change in Main module/class.
+
+Read this article- https://reflectoring.io/lsp-explained/
